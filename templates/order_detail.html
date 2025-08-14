@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* Order container */
+    .order-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        max-width: 700px;
+        margin: 40px auto;
+    }
+
+    .order-title {
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 15px;
+    }
+
+    /* Status badge */
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+    .status-pending { background: #f39c12; color: white; }
+    .status-completed { background: #27ae60; color: white; }
+    .status-cancelled { background: #e74c3c; color: white; }
+
+    /* Restaurant name */
+    .restaurant-name {
+        font-size: 1.1rem;
+        color: #34495e;
+        margin-bottom: 10px;
+    }
+
+    /* Total price */
+    .total-price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #27ae60;
+        margin-top: 10px;
+    }
+
+    /* Items list */
+    .order-items {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .order-items li {
+        background: #f8f9fa;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+
+<div class="order-card">
+    <h2 class="order-title">Order #{{ order.id }}</h2>
+
+    <p>
+        {% if order.status == "Pending" %}
+            <span class="status-badge status-pending">{{ order.status }}</span>
+        {% elif order.status == "Completed" %}
+            <span class="status-badge status-completed">{{ order.status }}</span>
+        {% elif order.status == "Cancelled" %}
+            <span class="status-badge status-cancelled">{{ order.status }}</span>
+        {% else %}
+            <span class="status-badge">{{ order.status }}</span>
+        {% endif %}
+    </p>
+
+    <p class="restaurant-name">Restaurant: {{ order.restaurant.name }}</p>
+    <p class="total-price">Total: ${{ order.total_price }}</p>
+
+    <h3>Items:</h3>
+    <ul class="order-items">
+        {% for item in order.items.all %}
+            <li>
+                <span>{{ item.quantity }} × {{ item.menu_item.name }}</span>
+                <span>${{ item.price }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

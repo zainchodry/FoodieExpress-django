@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* Page title */
+    h2 {
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    /* Dashboard cards */
+    .stat-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-card .card-header {
+        font-weight: bold;
+        font-size: 1rem;
+    }
+
+    .stat-card .card-title {
+        font-size: 1.6rem;
+        font-weight: bold;
+    }
+
+    /* Orders by status list */
+    .status-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .status-list li {
+        background: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        font-weight: 500;
+        color: #34495e;
+    }
+
+    /* Recent orders table */
+    .recent-orders {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-top: 20px;
+    }
+
+    .recent-orders th {
+        background-color: #3498db;
+        color: white;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .recent-orders td {
+        text-align: center;
+        vertical-align: middle;
+        padding: 12px;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2>{{ restaurant.name }} Dashboard</h2>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3 stat-card">
+                <div class="card-header">Total Orders</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ total_orders }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3 stat-card">
+                <div class="card-header">Revenue</div>
+                <div class="card-body">
+                    <h5 class="card-title">${{ revenue }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3 stat-card">
+                <div class="card-header">Menu Categories</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ categories.count }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3 stat-card">
+                <div class="card-header">Total Items</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ total_items }}</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Orders by Status</h3>
+    <ul class="status-list">
+        {% for status in status_counts %}
+            <li>
+                <span>{{ status.status }}</span>
+                <span>{{ status.count }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h3>Recent Orders</h3>
+    <table class="table recent-orders">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>{{ order.status }}</td>
+                <td>${{ order.total_price }}</td>
+                <td>{{ order.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .order-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+    }
+    .order-card:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .order-header {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-bottom: 1px solid #e0e0e0;
+        border-radius: 8px 8px 0 0;
+    }
+    .order-body {
+        padding: 15px;
+    }
+    .order-item {
+        padding: 10px 0;
+        border-bottom: 1px dashed #eee;
+    }
+    .order-item:last-child {
+        border-bottom: none;
+    }
+    .status-pending { color: #ffc107; }
+    .status-preparing { color: #fd7e14; }
+    .status-out_for_delivery { color: #0d6efd; }
+    .status-delivered { color: #198754; }
+    .restaurant-info {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Your Orders</h2>
+    
+    {% if orders %}
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                {% for order in orders %}
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5>Order #{{ order.id }}</h5>
+                                <span class="badge status-{{ order.status }}">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </div>
+                            <div class="restaurant-info mt-2">
+                                From: {{ order.restaurant.name }}
+                                <span class="mx-2">•</span>
+                                {{ order.created_at|date:"M d, Y H:i" }}
+                            </div>
+                        </div>
+                        
+                        <div class="order-body">
+                            <div class="mb-3">
+                                {% for item in order.items.all %}
+                                    <div class="order-item d-flex justify-content-between">
+                                        <div>
+                                            <strong>{{ item.menu_item.name }}</strong>
+                                            <div class="text-muted small">
+                                                {{ item.quantity }} × ${{ item.menu_item.price }}
+                                            </div>
+                                        </div>
+                                        <div>${{ item.price }}</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <a href="{% url 'orders:order_detail' order.id %}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    View Details
+                                </a>
+                                <div class="text-end">
+                                    <div class="text-muted small">Total</div>
+                                    <h5 class="mb-0">${{ order.total_price }}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            You haven't placed any orders yet.
+            <a href="{% url 'restaurants:restaurant_list' %}" class="alert-link">
+                Browse restaurants
+            </a> to get started.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

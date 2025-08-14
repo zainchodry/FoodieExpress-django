@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    /* Page title */
+    h2 {
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    /* Restaurant card */
+    .restaurant-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background: white;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .restaurant-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    /* Restaurant image placeholder */
+    .restaurant-image {
+        height: 180px;
+        background-color: #e9ecef;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .restaurant-card .card-body {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .restaurant-card h5 {
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+
+    .restaurant-card p {
+        flex-grow: 1;
+        color: #6c757d;
+        margin-bottom: 15px;
+    }
+
+    .restaurant-card .btn {
+        align-self: flex-start;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2>Restaurants</h2>
+    <div class="row g-4">
+        {% for restaurant in restaurants %}
+            <div class="col-md-4">
+                <div class="restaurant-card">
+                    {% if restaurant.image %}
+                        <div class="restaurant-image" style="background-image: url('{{ restaurant.image.url }}');"></div>
+                    {% else %}
+                        <div class="restaurant-image"></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5>{{ restaurant.name }}</h5>
+                        <p>{{ restaurant.description|truncatewords:15 }}</p>
+                        <a href="{% url 'restaurants:restaurant_detail' restaurant.id %}" class="btn btn-primary">View Menu</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No restaurants available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

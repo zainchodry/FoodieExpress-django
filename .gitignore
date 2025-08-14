@@ -1,0 +1,47 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Django specific
+*.sqlite3
+db.sqlite3
+/media/
+staticfiles/
+static/
+
+# Environment variables
+.env
+.env.*
+
+# VSCode settings
+.vscode/
+
+# PyCharm settings
+.idea/
+
+# MacOS system files
+.DS_Store
+
+# Node.js dependencies (if frontend present)
+node_modules/
+
+# Python virtual environments
+venv/
+env/
+ENV/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# Migrations (optional — remove if you want to keep migrations in git)
+# */migrations/
+
+# Temporary files
+tmp/
+temp/

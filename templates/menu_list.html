@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Add these styles to your existing ones */
+    .add-to-cart-form {
+        margin-top: 15px;
+    }
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .quantity-input {
+        width: 60px;
+        text-align: center;
+    }
+    .btn-add-to-cart {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .btn-add-to-cart:hover {
+        background-color: #218838;
+    }
+    .item-unavailable {
+        color: #dc3545;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2>{{ restaurant.name }} - Menu</h2>
+    
+    {% include 'partials/messages.html' %}
+    
+    {% for category in categories %}
+        <div class="category-section mb-4">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+            
+            <div class="row">
+                {% for item in category.items.all %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if item.image %}
+                        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}" style="height: 180px; object-fit: cover;">
+                        {% endif %}
+                        
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.name }}</h5>
+                            <p class="card-text">{{ item.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">${{ item.price }}</span>
+                                {% if item.is_available %}
+                                    <span class="badge bg-success">Available</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Unavailable</span>
+                                {% endif %}
+                            </div>
+                            
+                            {% if item.is_available %}
+                            <form class="add-to-cart-form" action="{% url 'orders:add_to_cart' item.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.path }}">
+                                
+                                <div class="quantity-control">
+                                    <label for="quantity-{{ item.id }}">Qty:</label>
+                                    <input type="number" id="quantity-{{ item.id }}" 
+                                           name="quantity" value="1" min="1" max="10" 
+                                           class="form-control quantity-input">
+                                </div>
+                                
+                                <button type="submit" class="btn btn-add-to-cart w-100">
+                                    Add to Cart
+                                </button>
+                            </form>
+                            {% else %}
+                            <p class="item-unavailable mt-2">Currently unavailable</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">No items in this category yet.</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">No menu categories found for this restaurant.</div>
+    {% endfor %}
+</div>
+{% endblock %}

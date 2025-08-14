@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .restaurant-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .restaurant-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .restaurant-container h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    .restaurant-container p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .restaurant-container .btn-success {
+        background-color: #27ae60;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .restaurant-container .btn-success:hover {
+        background-color: #219150;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="restaurant-container">
+  <h2>{{ restaurant.name }}</h2>
+  <p>{{ restaurant.description }}</p>
+  <a href="{% url 'menu:menu_list' restaurant.id %}" class="btn btn-success">View Menu</a>
+</div>
+{% endblock %}
